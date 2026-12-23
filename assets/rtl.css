@@ -1,0 +1,196 @@
+/* arabic-rtl-docs / print stylesheet
+   Loaded after the tool's own defaults. Do not reorder direction rules. */
+
+@font-face {
+  font-family: "Noto Naskh Arabic Local";
+  src: url("fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Naskh Arabic Local";
+  src: url("fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@page {
+  size: A4;
+  margin: 22mm 20mm 24mm 20mm;
+
+  @bottom-center {
+    content: counter(page);
+    font-family: "Noto Naskh Arabic Local", serif;
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+html {
+  direction: rtl;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Noto Naskh Arabic Local", "Noto Naskh Arabic", "Amiri",
+    "Scheherazade New", "DejaVu Sans", serif;
+  font-size: 12pt;
+  line-height: 1.95;
+  text-align: right;
+  color: #111;
+  background: #fff;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Noto Naskh Arabic Local", "Noto Naskh Arabic", "Amiri", serif;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 1.4em 0 0.55em;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 22pt;
+}
+h2 {
+  font-size: 17pt;
+}
+h3 {
+  font-size: 14pt;
+}
+
+p {
+  margin: 0 0 0.85em;
+  orphans: 3;
+  widows: 3;
+}
+
+a {
+  color: #0a6b4f;
+  text-decoration: none;
+}
+
+/* Latin runs inside Arabic text must be isolated, or punctuation migrates. */
+span[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: "DejaVu Sans Mono", "Courier New", monospace;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+}
+
+code {
+  font-size: 0.9em;
+  background: #f2f2f2;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+pre {
+  font-size: 0.82em;
+  line-height: 1.45;
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  page-break-inside: avoid;
+  white-space: pre-wrap;
+}
+
+/* Tables: direction must be declared or column order silently reverses. */
+table {
+  direction: rtl;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8em 0 1.2em;
+  font-size: 0.95em;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: right;
+  vertical-align: top;
+}
+
+th {
+  background: #f4f4f4;
+  font-weight: 700;
+}
+
+blockquote {
+  border-right: 3px solid #999;
+  border-left: none;
+  margin: 0.9em 0;
+  padding: 0.2em 12px 0.2em 0;
+  color: #444;
+}
+
+ul,
+ol {
+  padding-right: 26px;
+  padding-left: 0;
+  margin: 0 0 0.9em;
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+  margin-bottom: 0.2em;
+}
+
+li {
+  margin-bottom: 0.3em;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 1.6em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 1em 0;
+  text-align: center;
+}
+
+figcaption {
+  font-size: 0.9em;
+  color: #555;
+  margin-top: 0.4em;
+}
+
+/* Print niceties */
+h1,
+h2,
+h3,
+h4 {
+  break-after: avoid-page;
+}
+table,
+pre,
+figure {
+  break-inside: avoid-page;
+}
